@@ -47,7 +47,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.161" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.162" />
         <PackageReference Include="Soenneker.Blazor.Drawflow.Dtos" Version="11.0.43" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4270" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1945" />
@@ -57,9 +57,9 @@
         <InternalsVisibleTo Include="Soenneker.Blazor.Drawflow.TrimSmoke" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.15" />
+        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.16" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.147" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.149" PrivateAssets="all" />
     </ItemGroup>
 </Project>
