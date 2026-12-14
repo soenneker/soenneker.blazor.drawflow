@@ -48,10 +48,10 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.163" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.164" />
         <PackageReference Include="Soenneker.Blazor.Drawflow.Dtos" Version="11.0.43" />
-        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4274" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1954" />
+        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4277" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1957" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.183" />
     </ItemGroup>
     <ItemGroup>
@@ -61,6 +61,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.16" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.155" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.156" PrivateAssets="all" />
     </ItemGroup>
 </Project>
