@@ -50,9 +50,9 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.165" />
         <PackageReference Include="Soenneker.Blazor.Drawflow.Dtos" Version="11.0.44" />
-        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4282" />
+        <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4283" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1965" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.190" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.191" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.Drawflow.TrimSmoke" />
