@@ -247,6 +247,10 @@
         if (json.IsNullOrWhiteSpace())
             return [];
 
+        ReadOnlySpan<char> trimmed = json.AsSpan().Trim(" \n\r\t");
+        if (trimmed is "true" or "false" or "null" or "[]")
+            return [];
+
         try
         {
             using JsonDocument doc = JsonDocument.Parse(json);
@@ -258,7 +262,7 @@
 
             if (doc.RootElement.ValueKind == JsonValueKind.Array)
             {
-                var list = new List<string>();
+                var list = new List<string>(doc.RootElement.GetArrayLength());
                 foreach (JsonElement el in doc.RootElement.EnumerateArray())
                 {
                     if (el.ValueKind == JsonValueKind.String)

@@ -25,6 +25,7 @@ namespace Soenneker.Blazor.Drawflow;
 /// <inheritdoc cref="IDrawflowInterop"/>
 public sealed class DrawflowInterop : IDrawflowInterop
 {
+    private static readonly object _nullJson = JsonElement.Parse("null"u8);
     private readonly JsonSerializerOptions _jsonOptions;
 
     private JsonTypeInfo<T> GetJsonTypeInfo<T>() => (JsonTypeInfo<T>)_jsonOptions.GetTypeInfo(typeof(T));
@@ -152,7 +153,7 @@ public sealed class DrawflowInterop : IDrawflowInterop
 
     public ValueTask AddNode(string elementId, string name, int inputs, int outputs, int posX, int posY, string className, object? data, string html, CancellationToken cancellationToken = default)
     {
-        return InvokeLinkedVoidAsync("addNode", cancellationToken, elementId, name, inputs, outputs, posX, posY, className, JsonSerializer.SerializeToElement(data, GetJsonTypeInfo<object?>()), html);
+        return InvokeLinkedVoidAsync("addNode", cancellationToken, elementId, name, inputs, outputs, posX, posY, className, data is null ? _nullJson : JsonSerializer.SerializeToElement(data, GetJsonTypeInfo<object?>()), html);
     }
 
     public async ValueTask AddNode(string elementId, DrawflowNode node, CancellationToken cancellationToken = default)
@@ -167,7 +168,7 @@ public sealed class DrawflowInterop : IDrawflowInterop
             int inputs = node.Inputs?.Count ?? 0;
             int outputs = node.Outputs?.Count ?? 0;
 
-            await InvokeVoidAsync("addNode", linked, elementId, node.Name, inputs, outputs, node.PosX, node.PosY, node.Class ?? "", JsonSerializer.SerializeToElement(node.Data, GetJsonTypeInfo<object?>()), node.Html ?? "");
+            await InvokeVoidAsync("addNode", linked, elementId, node.Name, inputs, outputs, node.PosX, node.PosY, node.Class ?? "", node.Data is null ? _nullJson : JsonSerializer.SerializeToElement(node.Data, GetJsonTypeInfo<object?>()), node.Html ?? "");
         }
     }
 
@@ -308,7 +309,7 @@ public sealed class DrawflowInterop : IDrawflowInterop
 
     public ValueTask UpdateNodeData(string elementId, string id, object data, CancellationToken cancellationToken = default)
     {
-        return InvokeLinkedVoidAsync("updateNodeData", cancellationToken, elementId, id, JsonSerializer.SerializeToElement(data, GetJsonTypeInfo<object?>()));
+        return InvokeLinkedVoidAsync("updateNodeData", cancellationToken, elementId, id, data is null ? _nullJson : JsonSerializer.SerializeToElement(data, GetJsonTypeInfo<object?>()));
     }
 
     public ValueTask AddNodeInput(string elementId, string id, CancellationToken cancellationToken = default)
