@@ -25,8 +25,6 @@ namespace Soenneker.Blazor.Drawflow;
 /// <inheritdoc cref="IDrawflowInterop"/>
 public sealed class DrawflowInterop : IDrawflowInterop
 {
-    private static readonly object _zero = 0;
-    private static readonly object _one = 1;
     private static readonly object _nullJson = JsonElement.Parse("null"u8);
     private readonly JsonSerializerOptions _jsonOptions;
 
@@ -77,13 +75,6 @@ public sealed class DrawflowInterop : IDrawflowInterop
     {
         return _moduleImportUtil.GetContentModuleReference(_modulePath, cancellationToken);
     }
-
-    private static object BoxNodeValue(int value) => value switch
-    {
-        0 => _zero,
-        1 => _one,
-        _ => value
-    };
 
     private async ValueTask InvokeVoidAsync(string identifier, CancellationToken cancellationToken, params object?[] args)
     {
@@ -162,8 +153,7 @@ public sealed class DrawflowInterop : IDrawflowInterop
 
     public ValueTask AddNode(string elementId, string name, int inputs, int outputs, int posX, int posY, string className, object? data, string html, CancellationToken cancellationToken = default)
     {
-        return InvokeLinkedVoidAsync("addNode", cancellationToken, elementId, name, BoxNodeValue(inputs), BoxNodeValue(outputs),
-            BoxNodeValue(posX), BoxNodeValue(posY), className, data is null ? _nullJson : JsonSerializer.SerializeToElement(data, GetJsonTypeInfo<object?>()), html);
+        return InvokeLinkedVoidAsync("addNode", cancellationToken, elementId, name, inputs, outputs, posX, posY, className, data is null ? _nullJson : JsonSerializer.SerializeToElement(data, GetJsonTypeInfo<object?>()), html);
     }
 
     public async ValueTask AddNode(string elementId, DrawflowNode node, CancellationToken cancellationToken = default)
@@ -178,8 +168,7 @@ public sealed class DrawflowInterop : IDrawflowInterop
             int inputs = node.Inputs?.Count ?? 0;
             int outputs = node.Outputs?.Count ?? 0;
 
-            await InvokeVoidAsync("addNode", linked, elementId, node.Name, BoxNodeValue(inputs), BoxNodeValue(outputs),
-                node.PosX, node.PosY, node.Class ?? "", node.Data is null ? _nullJson : JsonSerializer.SerializeToElement(node.Data, GetJsonTypeInfo<object?>()), node.Html ?? "");
+            await InvokeVoidAsync("addNode", linked, elementId, node.Name, inputs, outputs, node.PosX, node.PosY, node.Class ?? "", node.Data is null ? _nullJson : JsonSerializer.SerializeToElement(node.Data, GetJsonTypeInfo<object?>()), node.Html ?? "");
         }
     }
 
